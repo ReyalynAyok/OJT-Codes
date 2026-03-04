@@ -1,0 +1,356 @@
+<!-- =========================
+     4thpage.html (UPDATED)
+     - Shared CSS snippet included
+     - Kept your modal overflow fixes
+     - Small lock icon tap target improved
+========================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Open When 💌</title>
+
+<style>
+/* =========================
+   SHARED CSS SNIPPET
+========================= */
+*{box-sizing:border-box;}
+html,body{width:100%;overflow-x:hidden;}
+body{
+  margin:0;
+  min-height:100dvh;
+  height:100dvh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+.phone-frame{
+  width:min(360px,94vw);
+  aspect-ratio:9/18;
+  background:#000;
+  border-radius:50px;
+  padding:12px;
+  box-shadow:0 40px 80px rgba(0,0,0,0.35);
+  position:relative;
+}
+.phone-screen{
+  width:100%;
+  height:100%;
+  border-radius:40px;
+  overflow:hidden;
+  position:relative;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+  animation:appLaunch .7s ease-out;
+}
+.notch{
+  position:absolute;
+  top:10px;
+  left:50%;
+  transform:translateX(-50%);
+  width:150px;
+  height:28px;
+  background:black;
+  border-radius:20px;
+  z-index:5;
+}
+button{font-family:inherit;transition:transform .15s ease, box-shadow .15s ease, opacity .2s ease;}
+button:active{transform:scale(.92);box-shadow:0 4px 12px rgba(0,0,0,0.25) inset;}
+@keyframes appLaunch{
+  0%{opacity:0;transform:scale(.92);filter:blur(8px);}
+  70%{opacity:1;transform:scale(1.02);filter:blur(0);}
+  100%{transform:scale(1);}
+}
+@media (max-width:500px){
+  body{background:black;}
+  .phone-frame{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;padding:0;box-shadow:none;}
+  .phone-screen{border-radius:0;}
+  .notch{display:none;}
+}
+
+/* =========================
+   PAGE 4 STYLES
+========================= */
+body{background:linear-gradient(135deg,#e8c6d3,#d9b6c3);}
+.phone-screen{
+  background:linear-gradient(180deg,#fff6fb,#ffeaf4);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.content{
+  flex:1;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:calc(env(safe-area-inset-top) + 58px) 15px 40px;
+  overflow:hidden;
+  z-index:2;
+}
+
+h2{
+  color:#cc5c8f;
+  font-size:20px;
+  margin-bottom:20px;
+  text-align:center;
+}
+
+.envelope{
+  width:85%;
+  padding:15px;
+  margin:8px 0;
+  border-radius:22px;
+  background:rgba(255,255,255,0.55);
+  backdrop-filter:blur(14px);
+  box-shadow:0 15px 30px rgba(204,92,143,0.15);
+  color:#b34779;
+  text-align:center;
+  cursor:pointer;
+  transition:0.3s;
+  animation:floatCard 6s ease-in-out infinite;
+}
+.envelope:hover{ transform:scale(1.05); }
+@keyframes floatCard{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+/* LOVE BUTTON */
+.more-love-btn{
+  margin-top:20px;
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff6fa5,#f48fb1);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,105,180,0.8);
+  animation:glowPulse 2s infinite alternate;
+}
+@keyframes glowPulse{
+  from{box-shadow:0 0 15px rgba(255,105,180,0.6);}
+  to{box-shadow:0 0 30px rgba(255,105,180,1);}
+}
+
+/* LOCK ICON (bigger tap target) */
+.lock-icon{
+  margin-top:18px;
+  font-size:30px;
+  cursor:pointer;
+  transition:0.3s;
+  padding:10px 14px;
+  border-radius:20px;
+}
+.lock-icon:hover{ transform:rotate(-8deg) scale(1.06); }
+.lock-icon.clicked{ animation:tilt 0.4s; }
+@keyframes tilt{
+  0%{transform:rotate(0);}
+  30%{transform:rotate(-15deg);}
+  60%{transform:rotate(10deg);}
+  100%{transform:rotate(0);}
+}
+
+/* MODALS */
+.modal{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.3);
+  backdrop-filter:blur(8px);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  z-index:20;
+  overflow:auto;
+}
+.modal-box{
+  background:white;
+  width:100%;
+  max-width:320px;
+  max-height:80vh;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:25px;
+  border-radius:25px;
+  text-align:center;
+  color:#b34779;
+  box-shadow:0 25px 50px rgba(204,92,143,0.3);
+  animation:pop 0.4s;
+}
+@keyframes pop{from{transform:scale(0.8);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+.close-btn,.quiz-btn{
+  margin-top:15px;
+  width:100%;
+  padding:11px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(45deg,#ff6fa5,#f48fb1);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(255,105,180,0.7);
+}
+
+/* ERROR EFFECT */
+.error{color:red;font-size:13px;margin-top:10px;animation:shake 0.4s;}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  25%{transform:translateX(-5px);}
+  75%{transform:translateX(5px);}
+}
+.red-flash{ animation:redFlash 1s infinite; }
+@keyframes redFlash{0%,100%{background:white;}50%{background:#ffd6d6;}}
+
+/* SPARKLES */
+.sparkle{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:white;
+  border-radius:50%;
+  opacity:0;
+  animation:sparkleAnim 3s linear infinite;
+}
+@keyframes sparkleAnim{0%{opacity:0;}50%{opacity:1;}100%{opacity:0;}}
+</style>
+</head>
+
+<body>
+<div class="phone-frame">
+  <div class="phone-screen">
+    <div class="notch"></div>
+
+    <div class="content">
+      <h2>Open When... 💌</h2>
+
+      <div class="envelope" onclick="openLetter('sad')">💌 Open when you're sad</div>
+      <div class="envelope" onclick="openLetter('sleep')">🌙 Open when you can't sleep</div>
+      <div class="envelope" onclick="openLetter('miss')">🤍 Open when you miss me</div>
+      <div class="envelope" onclick="openLetter('overthink')">🥺 Open when you overthink</div>
+      <div class="envelope" onclick="openLetter('proud')">🎉 Open when you feel proud</div>
+
+      <button class="more-love-btn" type="button" onclick="location.href='5thpage.html'">
+        Still need more love?
+      </button>
+
+      <div class="lock-icon" onclick="openQuiz(this)" role="button" aria-label="Open quiz">🔒</div>
+    </div>
+
+    <!-- LETTER MODAL -->
+    <div class="modal" id="letterModal">
+      <div class="modal-box" id="letterContent"></div>
+    </div>
+
+    <!-- QUIZ MODAL -->
+    <div class="modal" id="quizModal">
+      <div class="modal-box" id="quizBox" style="text-align:left;">
+        <h3 style="text-align:center;">Answer correctly to get the key 🔑</h3>
+        <form id="quizForm">
+          <p>1. Our special date?</p>
+          <label><input type="radio" name="q1" value="a"> Jan 1</label><br>
+          <label><input type="radio" name="q1" value="b"> Feb 14</label><br>
+
+          <p>2. My favorite color?</p>
+          <label><input type="radio" name="q2" value="a"> Pink</label><br>
+          <label><input type="radio" name="q2" value="b"> Blue</label><br>
+
+          <p>3. Our song?</p>
+          <label><input type="radio" name="q3" value="a"> Song A</label><br>
+          <label><input type="radio" name="q3" value="b"> Song B</label><br>
+
+          <p>4. Who confessed first?</p>
+          <label><input type="radio" name="q4" value="a"> You</label><br>
+          <label><input type="radio" name="q4" value="b"> Me</label><br>
+
+          <p>5. My nickname for you?</p>
+          <label><input type="radio" name="q5" value="a"> Baby</label><br>
+          <label><input type="radio" name="q5" value="b"> Love</label><br>
+
+          <button type="button" class="quiz-btn" onclick="submitQuiz()">SUBMIT</button>
+          <button type="button" class="quiz-btn" onclick="closeQuiz()">BACK TO LETTERS</button>
+
+          <div id="quizError"></div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const letters={
+  sad:"I'm always here for you. Even in your darkest days.",
+  sleep:"Close your eyes. Imagine me hugging you tight.",
+  miss:"Distance means nothing when love means everything.",
+  overthink:"Breathe. You and I are okay. Always.",
+  proud:"I'm so proud of you. Always have been."
+};
+
+function openLetter(type){
+  document.getElementById("letterModal").style.display="flex";
+  document.getElementById("letterContent").innerHTML=
+    `<p>${letters[type]}</p>
+     <button class="close-btn" type="button" onclick="closeLetter()">Close</button>`;
+}
+function closeLetter(){ document.getElementById("letterModal").style.display="none"; }
+
+function openQuiz(lock){
+  lock.classList.add("clicked");
+  setTimeout(()=>lock.classList.remove("clicked"),400);
+  document.getElementById("quizModal").style.display="flex";
+}
+function closeQuiz(){ document.getElementById("quizModal").style.display="none"; }
+
+let lockedUntil=0;
+
+function submitQuiz(){
+  const now=Date.now();
+  if(now<lockedUntil){
+    alert("You need to wait 3 minutes before trying again.");
+    return;
+  }
+
+  const answers={q1:"b",q2:"a",q3:"a",q4:"a",q5:"a"};
+  let correct=true;
+
+  for(let key in answers){
+    if(document.querySelector(`input[name=${key}]:checked`)?.value!==answers[key]){
+      correct=false;
+    }
+  }
+
+  if(correct){
+    document.getElementById("quizBox").innerHTML=
+      `<h3 style="text-align:center;">Your Key is:</h3>
+       <h2 style="color:#ff6fa5;text-align:center;">FOREVERLOVE</h2>
+       <button class="quiz-btn" type="button" onclick="location.href='hiddenpage.html'">
+         Go to Hidden Envelope 💌
+       </button>`;
+  }else{
+    lockedUntil=Date.now()+180000;
+    document.getElementById("quizError").innerHTML=
+      `<div class="error red-flash">
+       Sorry. I guess you don't know me and us well enough, Baby.
+       Maybe it's not yet time for you to read what's inside this envelope.
+       </div>`;
+  }
+}
+
+/* SPARKLES */
+function createSparkle(){
+  const s=document.createElement("div");
+  s.className="sparkle";
+  s.style.top=Math.random()*100+"%";
+  s.style.left=Math.random()*100+"%";
+  document.querySelector(".phone-screen").appendChild(s);
+  setTimeout(()=>s.remove(),3000);
+}
+setInterval(createSparkle,800);
+</script>
+</body>
+</html>

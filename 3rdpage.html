@@ -1,0 +1,379 @@
+<!-- =========================
+     3rdpage.html (UPDATED)
+     - Shared CSS snippet included
+     - Safer swipe logic (won't trigger next/prev on mostly-vertical gestures)
+     - Buttons explicitly type="button"
+========================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Our Memories</title>
+
+<style>
+/* =========================
+   SHARED CSS SNIPPET
+========================= */
+*{box-sizing:border-box;}
+html,body{width:100%;overflow-x:hidden;}
+body{
+  margin:0;
+  min-height:100dvh;
+  height:100dvh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+.phone-frame{
+  width:min(360px,95vw);
+  aspect-ratio:9/18;
+  background:#000;
+  border-radius:50px;
+  padding:12px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.3);
+  position:relative;
+}
+.phone-screen{
+  width:100%;
+  height:100%;
+  border-radius:40px;
+  overflow:hidden;
+  position:relative;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+  animation:appLaunch .7s ease-out;
+}
+.notch{
+  position:absolute;
+  top:10px;
+  left:50%;
+  transform:translateX(-50%);
+  width:150px;
+  height:28px;
+  background:black;
+  border-radius:20px;
+  z-index:10;
+}
+button{font-family:inherit;transition:transform .15s ease, box-shadow .15s ease, opacity .2s ease;}
+button:active{transform:scale(.92);box-shadow:0 4px 12px rgba(0,0,0,0.25) inset;}
+@keyframes appLaunch{
+  0%{opacity:0;transform:scale(.92);filter:blur(8px);}
+  70%{opacity:1;transform:scale(1.02);filter:blur(0);}
+  100%{transform:scale(1);}
+}
+@media (max-width:500px){
+  body{background:black;}
+  .phone-frame{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;padding:0;box-shadow:none;}
+  .phone-screen{border-radius:0;}
+  .notch{display:none;}
+}
+
+/* =========================
+   PAGE 3 STYLES
+========================= */
+body{background:#e9cfd6;}
+.phone-screen{
+  background:linear-gradient(#fff5f8,#ffeaf4);
+  display:flex;
+  flex-direction:column;
+}
+
+/* CONTENT AREA */
+.content{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:calc(env(safe-area-inset-top) + 52px) 15px 30px;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-bottom:20px;
+}
+.card{
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 6px 20px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition:0.3s;
+}
+.card:hover{ transform:scale(1.05); }
+.card img{
+  width:100%;
+  height:90px;
+  object-fit:cover;
+}
+.label{
+  padding:8px;
+  text-align:center;
+  font-size:12px;
+  font-weight:500;
+  color:#d86c9c;
+}
+
+/* MORE BUTTON */
+.more-btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:20px;
+  background:#f48fb1;
+  color:white;
+  font-size:13px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.more-btn:hover{ transform:scale(1.05); }
+
+/* VIEWER */
+.viewer{
+  position:absolute;
+  inset:0;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter: blur(8px);
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  animation:fadeIn 0.3s ease;
+  z-index:20;
+}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+#mediaContainer{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.viewer img,
+.viewer video{
+  width:100%;
+  max-height:60%;
+  object-fit:contain;
+  border-radius:15px;
+  transition:opacity 0.4s ease;
+}
+
+.caption{
+  margin-top:12px;
+  font-size:13px;
+  color:#d86c9c;
+  text-align:center;
+  min-height:40px;
+}
+
+.controls{
+  margin-top:15px;
+  display:flex;
+  gap:10px;
+}
+.controls button{
+  padding:7px 14px;
+  border:none;
+  border-radius:15px;
+  background:#f8bbd0;
+  color:white;
+  font-size:12px;
+  cursor:pointer;
+}
+
+/* YEAR BUTTONS */
+.year-buttons{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  width:100%;
+}
+.year-buttons button{
+  padding:10px;
+  border:none;
+  border-radius:15px;
+  background:#f48fb1;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+<div class="phone-frame">
+  <div class="phone-screen">
+    <div class="notch"></div>
+
+    <div class="content">
+      <div class="grid">
+        <div class="card" onclick="openGallery('start')">
+          <img src="images.png" alt="Start">
+          <div class="label">Where it all started</div>
+        </div>
+        <div class="card" onclick="openGallery('monthly')">
+          <img src="images.png" alt="Monthly">
+          <div class="label">Monthly Updates</div>
+        </div>
+        <div class="card" onclick="openGallery('random')">
+          <img src="images.png" alt="Random">
+          <div class="label">Random Clips</div>
+        </div>
+        <div class="card" onclick="openValentines()">
+          <img src="images.png" alt="Valentines">
+          <div class="label">Valentines</div>
+        </div>
+        <div class="card" onclick="openGallery('birthdays')">
+          <img src="images.png" alt="Birthdays">
+          <div class="label">Birthdays</div>
+        </div>
+      </div>
+
+      <button class="more-btn" type="button" onclick="window.location.href='4thpage.html'">
+        Do you wanna know more?
+      </button>
+    </div>
+
+    <!-- VIEWER MODAL -->
+    <div class="viewer" id="viewer">
+      <div id="mediaContainer"></div>
+      <div class="caption" id="caption"></div>
+
+      <div class="controls">
+        <button type="button" onclick="prevSlide()">Back</button>
+        <button type="button" onclick="nextSlide()">Next</button>
+        <button type="button" onclick="closeViewer()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentGallery=[];
+let currentIndex=0;
+let startX=0;
+let startY=0;
+
+const viewer=document.getElementById("viewer");
+const mediaContainer=document.getElementById("mediaContainer");
+const caption=document.getElementById("caption");
+
+/* DATA */
+const galleries={
+  start:[
+    {type:"img",src:"images.png",caption:"The first time we met 💗"},
+    {type:"img",src:"images.png",caption:"Our first photo together"}
+  ],
+  monthly:[
+    {type:"img",src:"month1.jpg",caption:"Month 1"},
+    {type:"img",src:"month2.jpg",caption:"Month 2"}
+  ],
+  random:[
+    {type:"video",src:"clip1.mp4",caption:"Us being chaotic 💕"},
+    {type:"video",src:"clip2.mp4",caption:"Laughing nonstop"}
+  ],
+  birthdays:[
+    {type:"video",src:"bday1.mp4",caption:"Your special day 🎂"},
+    {type:"video",src:"bday2.mp4",caption:"Birthday surprise"}
+  ]
+};
+
+const valentinesData={
+  2025:[{type:"img",src:"v2025_1.jpg",caption:"Valentines 2025 💘"}],
+  2026:[{type:"img",src:"v2026_1.jpg",caption:"Valentines 2026 💘"}],
+  2027:[{type:"img",src:"v2027_1.jpg",caption:"Valentines 2027 💘"}]
+};
+
+function openGallery(name){
+  currentGallery=galleries[name] || [];
+  currentIndex=0;
+  showSlide();
+  viewer.style.display="flex";
+}
+
+function openValentines(){
+  mediaContainer.innerHTML=`<div class="year-buttons">
+    <button type="button" onclick="loadVal(2025)">2025</button>
+    <button type="button" onclick="loadVal(2026)">2026</button>
+    <button type="button" onclick="loadVal(2027)">2027</button>
+  </div>`;
+  caption.innerHTML="";
+  viewer.style.display="flex";
+}
+
+function loadVal(year){
+  currentGallery=valentinesData[year] || [];
+  currentIndex=0;
+  showSlide();
+}
+
+function showSlide(){
+  if(currentGallery.length===0) return;
+
+  mediaContainer.innerHTML="";
+  const item=currentGallery[currentIndex];
+
+  let element;
+  if(item.type==="img"){
+    element=document.createElement("img");
+  }else{
+    element=document.createElement("video");
+    element.controls=true;
+  }
+  element.src=item.src;
+  element.style.opacity=0;
+  mediaContainer.appendChild(element);
+
+  setTimeout(()=>element.style.opacity=1,50);
+  caption.innerHTML=item.caption;
+}
+
+function nextSlide(){
+  if(currentIndex<currentGallery.length-1){
+    currentIndex++;
+    showSlide();
+  }
+}
+
+function prevSlide(){
+  if(currentIndex>0){
+    currentIndex--;
+    showSlide();
+  }
+}
+
+function closeViewer(){
+  viewer.style.display="none";
+}
+
+/* SWIPE SUPPORT (safer: prioritize direction) */
+viewer.addEventListener("touchstart",e=>{
+  startX=e.touches[0].clientX;
+  startY=e.touches[0].clientY;
+},{passive:true});
+
+viewer.addEventListener("touchend",e=>{
+  const diffX=e.changedTouches[0].clientX-startX;
+  const diffY=e.changedTouches[0].clientY-startY;
+
+  // Only treat as horizontal swipe if it's mostly horizontal
+  if(Math.abs(diffX)>60 && Math.abs(diffX) > Math.abs(diffY)){
+    diffX>0?prevSlide():nextSlide();
+    return;
+  }
+
+  // Only close on a clear downward swipe
+  if(diffY>90 && Math.abs(diffY) > Math.abs(diffX)){
+    closeViewer();
+  }
+},{passive:true});
+</script>
+</body>
+</html>

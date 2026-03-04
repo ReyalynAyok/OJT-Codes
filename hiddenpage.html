@@ -1,0 +1,150 @@
+<!-- =========================
+     hiddenpage.html (UPDATED)
+     - Shared CSS snippet included
+========================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hidden Envelope 💌</title>
+
+<style>
+/* =========================
+   SHARED CSS SNIPPET
+========================= */
+*{box-sizing:border-box;}
+html,body{width:100%;overflow-x:hidden;}
+body{
+  margin:0;
+  min-height:100dvh;
+  height:100dvh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+.phone-frame{
+  width:min(360px,95vw);
+  aspect-ratio:9/18;
+  background:#000;
+  border-radius:50px;
+  padding:12px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.3);
+  position:relative;
+}
+.phone-screen{
+  width:100%;
+  height:100%;
+  border-radius:40px;
+  overflow:hidden;
+  position:relative;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+  animation:appLaunch .7s ease-out;
+}
+button{font-family:inherit;transition:transform .15s ease, box-shadow .15s ease, opacity .2s ease;}
+button:active{transform:scale(.92);box-shadow:0 4px 12px rgba(0,0,0,0.25) inset;}
+@keyframes appLaunch{
+  0%{opacity:0;transform:scale(.92);filter:blur(8px);}
+  70%{opacity:1;transform:scale(1.02);filter:blur(0);}
+  100%{transform:scale(1);}
+}
+@media (max-width:500px){
+  body{background:black;}
+  .phone-frame{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;padding:0;box-shadow:none;}
+  .phone-screen{border-radius:0;}
+}
+
+/* =========================
+   PAGE hidden STYLES
+========================= */
+body{background:#e9cfd6;}
+.phone-screen{
+  background:linear-gradient(#fff7fb,#ffeaf4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:20px;
+}
+
+.envelope{
+  width:200px;
+  height:140px;
+  background:white;
+  border-radius:15px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:30px;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+#passwordArea{
+  width:100%;
+  display:none;
+  margin-top:18px;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:10px;
+}
+
+input{
+  width:min(240px, 80%);
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  text-align:center;
+  font-size:16px; /* avoids iOS zoom */
+}
+
+.btn{
+  width:min(240px, 80%);
+  padding:10px 15px;
+  border:none;
+  border-radius:15px;
+  background:#f48fb1;
+  color:white;
+  cursor:pointer;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+<div class="phone-frame">
+  <div class="phone-screen">
+    <div class="envelope" onclick="askPassword()">💌</div>
+
+    <div id="passwordArea">
+      <input type="password" id="passInput" placeholder="Enter password" />
+      <button class="btn" type="button" onclick="checkPass()">Unlock</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PASSWORD="FOREVER123";
+
+const passwordArea = document.getElementById("passwordArea");
+const passInput = document.getElementById("passInput");
+
+function askPassword(){
+  passwordArea.style.display="flex";
+  passInput.focus();
+}
+
+function checkPass(){
+  if(passInput.value===PASSWORD){
+    window.location.href="finalhidden.html";
+  }else{
+    alert("Wrong password 💔");
+  }
+}
+</script>
+</body>
+</html>

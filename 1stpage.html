@@ -1,0 +1,302 @@
+<!-- =========================
+     1stpage.html (UPDATED)
+     - Unified classes: phone-frame / phone-screen
+     - Fixed mobile full-screen rules (was targeting .phone-screen but page used .screen)
+     - Removed duplicate appLaunch blocks
+========================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UNLOCK OUR LOVE</title>
+
+<style>
+/* =========================
+   SHARED CSS SNIPPET (paste-in)
+   - consistent phone sizing
+   - real-phone full-screen mode
+   - app launch animation
+========================= */
+*{box-sizing:border-box;}
+html,body{width:100%;overflow-x:hidden;}
+body{
+  margin:0;
+  min-height:100dvh;
+  height:100dvh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+.phone-frame{
+  width:min(360px,95vw);
+  aspect-ratio:9/18;
+  background:#000;
+  border-radius:50px;
+  padding:12px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.3);
+  position:relative;
+}
+.phone-screen{
+  width:100%;
+  height:100%;
+  border-radius:40px;
+  overflow:hidden;
+  position:relative;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+  animation:appLaunch .7s ease-out;
+}
+.notch{
+  position:absolute;
+  top:8px;
+  left:50%;
+  transform:translateX(-50%);
+  width:160px;
+  height:28px;
+  background:#000;
+  border-radius:20px;
+  z-index:20;
+}
+button{font-family:inherit;transition:transform .15s ease, box-shadow .15s ease, opacity .2s ease;}
+button:active{transform:scale(.92);box-shadow:0 4px 12px rgba(0,0,0,0.25) inset;}
+@keyframes appLaunch{
+  0%{opacity:0;transform:scale(.92);filter:blur(8px);}
+  70%{opacity:1;transform:scale(1.02);filter:blur(0);}
+  100%{transform:scale(1);}
+}
+/* Remove fake phone on real phones */
+@media (max-width:500px){
+  body{background:black;}
+  .phone-frame{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;padding:0;box-shadow:none;}
+  .phone-screen{border-radius:0;}
+  .notch{display:none;}
+}
+
+/* =========================
+   PAGE 1 STYLES
+========================= */
+body{ background:#fce4ec; }
+
+/* Sleep */
+.sleep-screen{
+  position:absolute;
+  inset:0;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#ffffffaa;
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:opacity 1.2s ease;
+  z-index:10;
+}
+
+/* Lock Screen */
+.lock-screen{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,#fff1f7,#ffe4f2,#fbeaff);
+  opacity:0;
+  transition:opacity 1.2s ease;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  box-sizing:border-box;
+  padding:clamp(60px, 10vh, 85px) 18px clamp(55px, 10vh, 80px);
+}
+.lock-screen.active{opacity:1;}
+
+/* Home bar */
+.home-bar{
+  position:absolute;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  width:120px;
+  height:5px;
+  background:#ffffffaa;
+  border-radius:10px;
+}
+
+/* Time */
+.time{font-size:42px;font-weight:200;margin-bottom:5px;color:#d86c9c;}
+.date{font-size:14px;margin-bottom:20px;color:#d86c9c;}
+h1{font-size:17px;font-weight:400;margin-bottom:20px;color:#d86c9c;}
+
+/* Dots */
+.dots{display:flex;gap:12px;margin-bottom:25px;}
+.dot{width:14px;height:14px;border-radius:50%;border:1.5px solid #f4a6c8;}
+.dot.filled{background:#f48fb1;box-shadow:0 0 8px #f8bbd0;}
+
+/* Keypad (Responsive) */
+.keypad{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(56px, 1fr));
+  gap:clamp(10px, 3vw, 16px);
+  justify-content:center;
+  width:100%;
+  max-width:260px;
+  margin:0 auto;
+}
+.key{
+  width:100%;
+  aspect-ratio:1/1;
+  height:auto;
+  border-radius:50%;
+  border:none;
+  background:#ffffffcc;
+  font-size:clamp(18px, 4.5vw, 20px);
+  color:#d86c9c;
+  box-shadow:0 6px 15px rgba(255,182,193,0.3);
+  cursor:pointer;
+  transition:0.2s;
+}
+.key:active{background:#f8bbd0;color:white;}
+
+.bottom-area{margin-top:auto;text-align:center;}
+.message{font-size:12px;color:#e57373;display:none;margin-bottom:8px;}
+.retry{
+  background:#f8bbd0;
+  border:none;
+  padding:7px 14px;
+  border-radius:20px;
+  color:white;
+  display:none;
+  cursor:pointer;
+  font-size:12px;
+}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  25%{transform:translateX(-5px);}
+  75%{transform:translateX(5px);}
+}
+.shake{animation:shake 0.4s;}
+
+.fade-out{animation:fadeOut 1s forwards;}
+@keyframes fadeOut{to{opacity:0;transform:scale(1.05);}}
+
+/* On real phones, match body bg with screen */
+@media (max-width:500px){
+  body{background:black;}
+}
+</style>
+</head>
+
+<body>
+<div class="phone-frame">
+  <div class="phone-screen" id="screen">
+
+    <div class="sleep-screen" id="sleepScreen">TAP TO WAKE 💗</div>
+
+    <div class="notch"></div>
+
+    <div class="lock-screen" id="lockScreen">
+      <div class="time" id="time"></div>
+      <div class="date" id="date"></div>
+
+      <h1>UNLOCK OUR LOVE 💗</h1>
+
+      <div class="dots" id="dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+
+      <div class="keypad">
+        <button class="key" data-num="1" type="button">1</button>
+        <button class="key" data-num="2" type="button">2</button>
+        <button class="key" data-num="3" type="button">3</button>
+        <button class="key" data-num="4" type="button">4</button>
+        <button class="key" data-num="5" type="button">5</button>
+        <button class="key" data-num="6" type="button">6</button>
+        <button class="key" data-num="7" type="button">7</button>
+        <button class="key" data-num="8" type="button">8</button>
+        <button class="key" data-num="9" type="button">9</button>
+        <button class="key" aria-hidden="true" type="button"></button>
+        <button class="key" data-num="0" type="button">0</button>
+        <button class="key" id="backBtn" type="button">⌫</button>
+      </div>
+
+      <div class="bottom-area">
+        <div class="message" id="errorMsg">YOU BROKE MY HEART. :( YOU FORGOT?</div>
+        <button class="retry" id="retryBtn" type="button">I'll give you another chance. Try again.</button>
+      </div>
+
+      <div class="home-bar"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const correctPin="112125";
+let input="";
+
+const sleepScreen=document.getElementById("sleepScreen");
+const lockScreen=document.getElementById("lockScreen");
+const dots=document.querySelectorAll(".dot");
+const errorMsg=document.getElementById("errorMsg");
+const retryBtn=document.getElementById("retryBtn");
+const keys=document.querySelectorAll(".key");
+const backBtn=document.getElementById("backBtn");
+
+sleepScreen.addEventListener("click",()=>{
+  sleepScreen.style.opacity="0";
+  setTimeout(()=>sleepScreen.style.display="none",1000);
+  lockScreen.classList.add("active");
+});
+
+function updateTime(){
+  const now=new Date();
+  document.getElementById("time").innerHTML =
+    now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  document.getElementById("date").innerHTML = now.toDateString();
+}
+setInterval(updateTime,1000);
+updateTime();
+
+keys.forEach(key=>{
+  key.addEventListener("click",()=>{
+    const num=key.dataset.num;
+    if(!num || input.length>=6) return;
+    input+=num;
+    updateDots();
+    if(input.length===6) setTimeout(checkPin,300);
+  });
+});
+
+backBtn.addEventListener("click",()=>{
+  input=input.slice(0,-1);
+  updateDots();
+});
+
+retryBtn.addEventListener("click",resetPin);
+
+function updateDots(){
+  dots.forEach((dot,i)=>dot.classList.toggle("filled", i<input.length));
+}
+
+function checkPin(){
+  if(input===correctPin){
+    document.getElementById("screen").classList.add("fade-out");
+    setTimeout(()=>window.location.href="2ndpage.html",900);
+  }else{
+    document.getElementById("dots").classList.add("shake");
+    errorMsg.style.display="block";
+    retryBtn.style.display="inline-block";
+    setTimeout(()=>document.getElementById("dots").classList.remove("shake"),400);
+  }
+}
+
+function resetPin(){
+  input="";
+  updateDots();
+  errorMsg.style.display="none";
+  retryBtn.style.display="none";
+}
+</script>
+</body>
+</html>

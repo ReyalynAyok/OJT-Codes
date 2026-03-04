@@ -1,0 +1,417 @@
+<!-- =========================
+     finalhidden.html (UPDATED)
+     - Shared CSS snippet included
+     - Cleaned duplicated appLaunch blocks
+========================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hidden Heart 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+/* =========================
+   SHARED CSS SNIPPET
+========================= */
+*{box-sizing:border-box;}
+html,body{width:100%;overflow-x:hidden;}
+body{
+  margin:0;
+  min-height:100dvh;
+  height:100dvh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+}
+.phone-frame{
+  width:min(360px,94vw);
+  aspect-ratio:9/18;
+  background:#000;
+  border-radius:50px;
+  padding:12px;
+  box-shadow:0 40px 80px rgba(0,0,0,0.35);
+  position:relative;
+}
+.phone-screen{
+  width:100%;
+  height:100%;
+  border-radius:40px;
+  overflow:hidden;
+  position:relative;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+  animation:appLaunch .7s ease-out;
+}
+.notch{
+  position:absolute;
+  top:10px;
+  left:50%;
+  transform:translateX(-50%);
+  width:150px;
+  height:28px;
+  background:black;
+  border-radius:20px;
+  z-index:5;
+}
+button{font-family:inherit;transition:transform .15s ease, box-shadow .15s ease, opacity .2s ease;}
+button:active{transform:scale(.92);box-shadow:0 4px 12px rgba(0,0,0,0.25) inset;}
+@keyframes appLaunch{
+  0%{opacity:0;transform:scale(.92);filter:blur(8px);}
+  70%{opacity:1;transform:scale(1.02);filter:blur(0);}
+  100%{transform:scale(1);}
+}
+@media (max-width:500px){
+  body{background:black;}
+  .phone-frame{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;padding:0;box-shadow:none;}
+  .phone-screen{border-radius:0;}
+  .notch{display:none;}
+}
+
+/* =========================
+   PAGE finalhidden STYLES
+========================= */
+body{background:linear-gradient(135deg,#fce4f3,#fcdce6);}
+.phone-screen{
+  background:linear-gradient(180deg,#fff6fb,#ffeaf4);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+}
+
+/* Romantic glow only on real phones (keeps desktop clean) */
+@media (max-width:500px){
+  .phone-screen::before{
+    content:"";
+    position:absolute;
+    inset:-30%;
+    background:radial-gradient(circle,#ffd6ea 0%, transparent 70%);
+    opacity:.35;
+    animation:romanticGlow 8s ease-in-out infinite;
+    z-index:0;
+  }
+  @keyframes romanticGlow{
+    0%{transform:scale(1);opacity:.25;}
+    50%{transform:scale(1.2);opacity:.45;}
+    100%{transform:scale(1);opacity:.25;}
+  }
+}
+
+/* GRID */
+.grid{
+  width:100%;
+  padding:0 16px;
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:clamp(10px, 3vw, 15px);
+  margin-top:calc(env(safe-area-inset-top) + 42px);
+  position:relative;
+  z-index:2;
+}
+
+/* CARDS */
+.card{
+  width:100%;
+  aspect-ratio:1/1;
+  background:rgba(255,255,255,0.55);
+  backdrop-filter:blur(14px);
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(204,92,143,0.2);
+  color:#b34779;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  position:relative;
+  animation:floatCard 4s ease-in-out infinite;
+  perspective:1000px;
+}
+.card h3{font-size:12px;margin:0;font-weight:600;}
+@keyframes floatCard{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+
+/* FLIP */
+.flip-inner{
+  position:relative;
+  width:100%;
+  height:100%;
+  transform-style:preserve-3d;
+  transition:transform 0.8s;
+}
+.flip-inner.flipped{ transform:rotateY(180deg); }
+.flip-front,.flip-back{
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  border-radius:18px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:10px;
+  text-align:center;
+}
+.flip-back{
+  background:linear-gradient(45deg,#ffb6d9,#ff6fa5);
+  color:white;
+  transform:rotateY(180deg);
+  font-size:13px;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* BACK BUTTON */
+.back-wrap{
+  width:100%;
+  padding:14px 16px 18px;
+  margin-top:auto;
+  position:relative;
+  z-index:2;
+}
+.back-btn{
+  width:100%;
+  padding:12px 16px;
+  border:none;
+  border-radius:18px;
+  background:linear-gradient(45deg,#ff6fa5,#f48fb1);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  font-size:14px;
+  box-shadow:0 10px 25px rgba(204,92,143,0.22);
+}
+.back-btn:active{ transform:scale(0.98); }
+
+/* QUIZ MODAL */
+.modal{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(8px);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:20;
+  padding:20px;
+}
+.modal-box{
+  background:white;
+  width:100%;
+  max-width:300px;
+  max-height:80vh;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:20px;
+  border-radius:20px;
+  text-align:left;
+  color:#b34779;
+  box-shadow:0 15px 40px rgba(204,92,143,0.3);
+  animation:fadeIn 0.3s ease;
+}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+input[type=text]{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #f48fb1;
+  margin-top:10px;
+  font-size:16px;
+}
+.modal-box button{
+  margin-top:12px;
+  width:100%;
+  padding:10px 16px;
+  border:none;
+  border-radius:15px;
+  background:#f48fb1;
+  color:white;
+  cursor:pointer;
+  font-size:14px;
+}
+
+/* MESSAGE MODAL */
+.message-modal{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(6px);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:30;
+  padding:20px;
+}
+.message-box{
+  background:white;
+  width:100%;
+  max-width:320px;
+  max-height:70%;
+  padding:20px;
+  border-radius:20px;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  color:#a93370;
+  font-size:14px;
+  text-align:left;
+  box-shadow:0 15px 40px rgba(204,92,143,0.3);
+}
+.message-box button{
+  margin-top:12px;
+  width:100%;
+  padding:10px 12px;
+  border:none;
+  border-radius:15px;
+  background:#f48fb1;
+  color:white;
+  cursor:pointer;
+}
+
+/* SPARKLES */
+.sparkle{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:white;
+  border-radius:50%;
+  opacity:0;
+  animation:sparkleAnim 3s linear infinite;
+  z-index:1;
+}
+@keyframes sparkleAnim{0%{opacity:0;}50%{opacity:1;}100%{opacity:0;}}
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-screen" id="screen">
+    <div class="notch"></div>
+
+    <div class="grid" id="cardGrid"></div>
+
+    <div class="back-wrap">
+      <button class="back-btn" type="button" onclick="window.location.href='4thpage.html'">Back</button>
+    </div>
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="yourromanticmusic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="modal" id="quizModal">
+  <div class="modal-box">
+    <h3 id="quizQuestion"></h3>
+    <input type="text" id="quizAnswer" placeholder="Enter code" />
+    <div class="message" id="quizError"></div>
+    <button id="submitBtn" type="button">Submit</button>
+    <button id="closeBtn" type="button">Close</button>
+  </div>
+</div>
+
+<div class="message-modal" id="messageModal">
+  <div class="message-box">
+    <div id="messageText"></div>
+    <button type="button" onclick="closeMessage()">Close</button>
+  </div>
+</div>
+
+<script>
+const secrets = [
+  {title:"Where I’m most sorry 💔", msg:"I regret moments I doubted us. I’m sorry for every hurt.", question:"What is my deepest regret?", answer:"SORRY"},
+  {title:"What I appreciate most 🌟", msg:"I appreciate your patience, love, and how you make me feel safe.", question:"What do I appreciate the most about you?", answer:"LOVE"},
+  {title:"When I started falling 💖", msg:"It was when we laughed until we cried together for the first time.", question:"When did I start falling for you?", answer:"LAUGH"},
+  {title:"My dreams for us 🌈", msg:"Travel the world together, build a home full of love, grow old hand in hand.", question:"What are my dreams for us?", answer:"DREAM"},
+  {title:"Favorite memory 🎞️", msg:"That rainy day we got caught and laughed so hard. I’ll never forget it.", question:"Which memory do I cherish most?", answer:"RAIN"}
+];
+
+let cooldowns = Array(secrets.length).fill(0);
+
+const cardGrid = document.getElementById('cardGrid');
+secrets.forEach((s,i)=>{
+  const card = document.createElement('div');
+  card.className='card';
+
+  const inner = document.createElement('div');
+  inner.className='flip-inner';
+  inner.innerHTML = `
+    <div class="flip-front"><h3>${s.title}</h3></div>
+    <div class="flip-back"></div>
+  `;
+
+  card.appendChild(inner);
+  card.onclick = ()=>openQuiz(i, inner);
+  cardGrid.appendChild(card);
+});
+
+const quizModal=document.getElementById('quizModal');
+const quizQuestion=document.getElementById('quizQuestion');
+const quizAnswer=document.getElementById('quizAnswer');
+const quizError=document.getElementById('quizError');
+const submitBtn=document.getElementById('submitBtn');
+const closeBtn=document.getElementById('closeBtn');
+
+let currentIndex=null;
+let currentInner=null;
+
+function openQuiz(i,inner){
+  if(Date.now() < cooldowns[i]){
+    alert("You need to wait 3 minutes before trying this one again 💌");
+    return;
+  }
+  currentIndex=i;
+  currentInner=inner;
+  quizModal.style.display='flex';
+  quizQuestion.textContent=secrets[i].question;
+  quizAnswer.value="";
+  quizAnswer.disabled=false;
+  quizError.textContent="";
+  quizAnswer.focus();
+}
+
+closeBtn.onclick = ()=>quizModal.style.display='none';
+
+submitBtn.onclick = ()=>{
+  const input = quizAnswer.value.trim().toUpperCase();
+  const secret = secrets[currentIndex];
+
+  if(input===secret.answer){
+    quizModal.style.display='none';
+    flipCard(secret.msg);
+  }else{
+    quizError.textContent="Sorry, Baby. I guess it's not yet time for you to read this.";
+    quizAnswer.disabled=true;
+    cooldowns[currentIndex]=Date.now()+180000;
+  }
+};
+
+function flipCard(message){
+  currentInner.classList.add('flipped');
+  document.getElementById('messageText').textContent=message;
+  document.getElementById('messageModal').style.display='flex';
+}
+
+function closeMessage(){
+  document.getElementById('messageModal').style.display='none';
+}
+
+document.body.addEventListener('click', function(){
+  document.getElementById("bgMusic").play().catch(()=>{});
+},{once:true});
+
+/* SPARKLES */
+const screenEl = document.getElementById('screen');
+function createSparkle(){
+  const s=document.createElement("div");
+  s.className="sparkle";
+  s.style.top=Math.random()*100+"%";
+  s.style.left=Math.random()*100+"%";
+  screenEl.appendChild(s);
+  setTimeout(()=>s.remove(),3000);
+}
+setInterval(createSparkle,600);
+</script>
+</body>
+</html>
